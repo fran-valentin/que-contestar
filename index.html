@@ -218,8 +218,16 @@ function oferta(k) {
     <p>En <b>«Qué contestar cuando te quieren manejar»</b> buscas lo que te dijeron y copias la respuesta. También la que usas <b>cuando insisten</b>.</p>
     ${D.muestra.map(f => `<div class="log"><p class="them">${esc(f.te_dicen)}</p><p class="mine">${esc(f.contesta)}</p><p class="lab" style="align-self:flex-end">Si insisten</p><p class="mine">${esc(f.insiste)}</p></div>`).join('')}
     <p>Así con <b>${D.nfrases} situaciones</b>: trabajo, dinero, familia, vendedores y pareja. Y las ${TODAS.length} conversaciones para practicar.</p>
-    ${C.compra ? `<a class="btn go" id="comprar" href="${esc(C.compra)}" target="_blank" rel="noopener">Quiero las respuestas · ${esc(C.precio)}</a><small>Un solo pago, sin suscripción. ${esc(C.garantia)}</small>` : '<p class="goal">Todavía no está a la venta.</p>'}
+    ${C.compra ? `<p class="goal"><b>Si no te sirve, tienes 7 días para pedir el reembolso.</b></p><a class="btn go" id="comprar" href="${esc(C.compra + '?sck=' + origen())}" target="_blank" rel="noopener">Quiero las respuestas · ${esc(C.precio)}</a><small>Un solo pago, sin suscripción. Hotmart te muestra el total, con impuestos, antes de pagar.</small>` : '<p class="goal">Todavía no está a la venta.</p>'}
     ${btn('compre','Ya la compré','link')}</section>`;
+}
+/* De qué red vino la visita: sólo el nombre de la red, para el informe de Hotmart. No guarda nada. */
+function origen() {
+  const de = (new URLSearchParams(location.search).get('de') || '').toLowerCase();
+  if (/^[a-z0-9]{1,12}$/.test(de)) return de;
+  const r = document.referrer;
+  for (const [n, x] of [['facebook', /facebook\.com|fb\.me/], ['youtube', /youtube\.com|youtu\.be/], ['instagram', /instagram\.com/], ['tiktok', /tiktok\.com/]]) if (x.test(r)) return n;
+  return 'directo';
 }
 function enlazarOferta() { $('compre').onclick = abrir; }
 
