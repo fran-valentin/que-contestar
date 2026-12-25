@@ -100,7 +100,7 @@ const contado = new Set();
 function cuenta(paso, red) {
   if (location.hostname !== 'fran-valentin.github.io' || contado.has(paso) || completo) return;
   contado.add(paso); let o = '';
-  if (red) { o = origen(); o = '-' + (/^(fb[1-9]|fb1[0-9]|fbauto|youtube|google|facebook|instagram|tiktok|directo)$/.test(o) ? o : 'otro'); }
+  if (red) { o = origen(); o = '-' + (/^(fb[1-9]|fb[12][0-9]|yt[1-9]|fbauto|youtube|google|facebook|instagram|tiktok|directo)$/.test(o) ? o : 'otro'); }
   if (origen() === 'prueba') return;
   const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = 'https://github.com/fran-valentin/que-contestar/releases/download/contador/' + paso + o + '.txt?t=' + Date.now();
 }
@@ -114,6 +114,7 @@ const ENTRADA = [
 function inicio() {
   cuenta('entra', true);
   ver(`${barra()}<h1 class="s">Viernes, 6:47 p. m. Te escribe tu jefe.</h1>
+    <p class="mut">Elige qué le contestas. Un minuto, gratis y sin registro.</p>
     <div class="log" id="log" aria-live="polite"><p class="them">¿Vas a estar en tu casa mañana?</p></div>
     <div class="dock" id="dock"></div>`);
   opciones($('dock'), ENTRADA, async o => {
