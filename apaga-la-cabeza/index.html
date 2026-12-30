@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#060c20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';font-src 'self';img-src 'self' data: https://github.com https://*.githubusercontent.com;media-src 'self' blob:;connect-src 'self';manifest-src 'self'">
+<title>Apaga la cabeza · ¿Qué no te deja dormir hoy?</title>
+<meta name="description" content="Siete noches guiadas con voz para cuando la cabeza no para. La primera es gratis.">
+<meta property="og:title" content="¿Qué no te deja dormir hoy?"><meta property="og:description" content="Elige una y apaga la luz. La primera noche es gratis."><meta property="og:image" content="https://fran-valentin.github.io/que-contestar/apaga-la-cabeza/s/casa.jpg">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<link rel="preload" href="l/a8.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Ale;font-weight:800;src:url(l/a8.woff2) format("woff2");font-display:swap}
+@font-face{font-family:AleS;font-weight:400;src:url(l/s4.woff2) format("woff2");font-display:swap}
+@font-face{font-family:AleS;font-weight:700;src:url(l/s7.woff2) format("woff2");font-display:swap}
+:root{--noche:#060c20;--papel:#fdf6e6;--tenue:#b9c6de;--farol:#ffc66b;--agua:rgba(150,184,226,.26)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--noche);color:var(--papel);font:400 19px/1.45 AleS,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#fondo,#sombra{position:fixed;inset:0;margin:auto;width:100%;max-width:62vh;height:100%}
+#fondo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}#fondo>.on{opacity:1}
+#sombra{background:linear-gradient(#060c20e0,#060c2099 42%,#060c2030 62%,#060c20cc);transition:background-color 4s,opacity 1.4s}
+#sombra.limpia{background:linear-gradient(#060c20c0,#060c2020 45%,transparent 60%,#060c20b0)}
+#sombra.densa{background:linear-gradient(#060c20e8,#060c20d9 78%,#060c20e8)}
+#sombra.negra{background-color:#02040cf2}
+main{position:relative;z-index:1;width:100%;max-width:min(520px,62vh);height:100%;margin:auto;overflow-y:auto;overscroll-behavior:contain;padding:calc(26px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+@media(max-aspect-ratio:3/4){main{max-width:560px}#fondo,#sombra{max-width:none}}
+main>*{animation:sube .7s both}@keyframes sube{from{opacity:0;transform:translateY(10px)}}
+h1,h2,.di{font-family:Ale,Georgia,serif;font-weight:800;line-height:1.12;letter-spacing:-.005em;text-wrap:balance;text-shadow:0 2px 14px #060c20}
+h1{font-size:clamp(34px,9.4vw,44px)}h1:focus{outline:0}h2{font-size:25px}.di{font-size:clamp(29px,8vw,37px);min-height:3.4em}
+p{text-wrap:pretty}.t{color:var(--tenue)}.ch{font-size:16px;color:var(--tenue)}.am{color:var(--farol)}
+button,a.b{font:700 19px/1.25 AleS,system-ui,sans-serif;color:var(--papel);background:none;border:0;cursor:pointer;text-align:left;text-decoration:none}
+:focus-visible{outline:3px solid var(--farol);outline-offset:3px;border-radius:6px}
+.lista{display:grid;border-top:1px solid var(--agua)}
+.lista button{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:12px 2px;border-bottom:1px solid var(--agua);width:100%}
+.lista button:active{color:var(--farol)}.lista small{font-weight:400;font-size:15px;color:var(--tenue);white-space:nowrap}.lista .g{color:var(--farol);font-weight:700}
+.si,a.si{background:var(--farol);color:#2a1804;border-radius:30px;min-height:58px;padding:16px 26px;text-align:center;display:block;width:100%}.si[disabled]{opacity:.4}
+.no{min-height:48px;padding:10px 2px;color:var(--tenue);font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--agua)}
+textarea,input{width:100%;font:400 20px/1.4 AleS,system-ui,sans-serif;color:var(--papel);background:#0b1838d9;border:1px solid #6d8fc0;border-radius:12px;padding:14px 16px;caret-color:var(--farol)}textarea{min-height:132px;resize:none}::placeholder{color:#93a5c6;opacity:1}
+label{display:grid;gap:10px}.ab{margin-top:auto;display:grid;gap:8px}.fila{display:flex;gap:10px;align-items:center;justify-content:space-between}.fila input{flex:1}.fila .m{flex:none;width:56px;height:56px;border-radius:50%;background:var(--farol);color:#2a1804;font-size:28px;text-align:center}
+.cosas{list-style:none;padding:0;display:grid}.cosas li{padding:11px 0;border-bottom:1px solid var(--agua);overflow-wrap:anywhere}
+.co{display:flex;gap:26px;align-items:center;justify-content:center}.co button{min-width:64px;min-height:64px;text-align:center;font-weight:400;color:var(--tenue)}.co .pl{width:76px;height:76px;border:2px solid var(--farol);border-radius:50%;color:var(--farol);display:grid;place-items:center}.pl svg{width:28px;fill:currentColor}
+.barra{height:3px;background:var(--agua);border-radius:2px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--farol)}
+#dedo{position:fixed;inset:38% 0 0;z-index:2;display:grid;place-items:end center;padding:0 24px calc(54px + env(safe-area-inset-bottom));touch-action:none;user-select:none;-webkit-user-select:none;width:100%;text-align:center;-webkit-touch-callout:none}
+#dedo b{font-size:20px;padding:14px 22px;border-radius:30px;background:#060c20cc;border:1px solid var(--farol);color:var(--farol)}
+.papel{background:#f3e6c8;color:#33230f;border-radius:3px;padding:20px;font-size:20px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:44vh;overflow:auto;transform-origin:50% 100%}
+.papel.dobla{animation:dobla 1.9s cubic-bezier(.5,0,.3,1) both}@keyframes dobla{35%{transform:perspective(700px) rotateX(-74deg) scale(.86)}70%{transform:translateY(24vh) scale(.24,.1);opacity:1}100%{transform:translateY(30vh) scale(.06,.03);opacity:0}}
+.miedo{font-family:Ale,Georgia,serif;font-size:30px;line-height:1.18;overflow-wrap:anywhere;padding:10px 0}.miedo.va{animation:va 2.6s ease-in both}@keyframes va{to{transform:translate(18vw,-6vh) scale(.12);opacity:0;filter:blur(3px)}}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos button{border:1px solid var(--farol);border-radius:14px;min-height:76px;padding:12px;text-align:center}
+.precio{font:800 52px/1 Ale,Georgia,serif;color:var(--farol)}
+.hecho span{text-decoration:line-through;color:var(--tenue)}.chk{display:flex;gap:14px;align-items:flex-start;width:100%;font-weight:400;min-height:48px;padding:10px 0}.chk i{flex:none;width:26px;height:26px;border:2px solid var(--farol);border-radius:50%;margin-top:1px}.hecho i{background:var(--farol)}
+@media(prefers-reduced-motion:reduce){*,main>*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style></head><body>
+<div id="fondo" aria-hidden="true"></div><div id="sombra" aria-hidden="true"></div><main id="m"></main>
+<audio id="voz" playsinline></audio><audio id="rio" loop playsinline></audio>
+<noscript>Activa JavaScript para usar la página.</noscript>
+<script>
+{
+const PAGO="";                                   // enlace de Hotmart; vacío = todavía no se vende
+const LIBRE={"a": {"dura": 44.8, "marcas": [["a1", 0, "Cierra los ojos un momento. Estás en una barca, en un río tranquilo, de noche."], ["a2", 9.01, "Otra barca viene hacia ti y te golpea. Siente el golpe, sin añadirle nada."], ["a3", 19.37, "Ahora mira al remero que le pusiste. Su cara. Lo que según tú estaba pensando."], ["a4", 30.31, "Ese remero lo dibujaste tú. Puede que exista. Puede que no. Esta noche no lo sabes."], ["a5", 40.25, "Deja el dedo sobre él, y suéltalo despacio."]]}, "a2": {"dura": 26.0, "marcas": [["a6", 0, "Queda una barca, y queda el agua. El golpe ya pasó."], ["a7", 8.26, "Si mañana vuelve a chocarte, hablarás con quien rema. Esta noche no hay nadie a quien gritarle."], ["a8", 18.13, "Toma aire. Suéltalo. Y deja que la barca siga su camino."]]}};                                 // tiempos y frases de la noche gratis
+const $=i=>document.getElementById(i),m=$('m'),voz=$('voz'),rio=$('rio'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={get:k=>{try{return JSON.parse(localStorage.getItem('noches_'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('noches_'+k,JSON.stringify(v))}catch{}}};
+let G=LIBRE,llave=null,turno=0,libera=[];
+/* ---- contador anónimo: suma uno en GitHub, no lleva nada de quien visita ---- */
+const contado=new Set(),origen=(new URLSearchParams(location.search).get('de')||'').toLowerCase();
+function cuenta(p){if(location.hostname!=='fran-valentin.github.io'||origen==='prueba'||contado.has(p)||llave)return;contado.add(p);const i=new Image();i.referrerPolicy='no-referrer';i.src='https://github.com/fran-valentin/que-contestar/releases/download/contador/n-'+p+(p==='entra'?'-'+(/^(fb30|fbvideo|yt|ig|tt)$/.test(origen)?origen:'otro'):'')+'.txt?t='+Date.now()}
+/* ---- escena de fondo ---- */
+const F=$('fondo'),esce={};let actual='';
+function escena(id,o={}){actual=id;let e=esce[id];
+  if(!e){if(id==='remero'){e=document.createElement('canvas');e.width=540;e.height=960}
+    else{e=document.createElement('video');e.muted=e.playsInline=true;e.loop=id!=='farol';e.preload='auto';e.poster='s/'+id+'.jpg';e.src='s/'+id+'.mp4'}
+    esce[id]=e;F.append(e)}
+  for(const k in esce){esce[k].classList.toggle('on',k===id);if(k!==id&&esce[k].pause)esce[k].pause()}
+  if(e.play){if(id==='farol'&&!o.va){e.pause();e.currentTime=0}else e.play().catch(()=>{})}
+  sombra(o.sombra||'')}
+const sombra=c=>{$('sombra').className=c};
+const cuadros=[];function remero(k){const n=Math.min(25,Math.floor(k*25)),c=esce.remero;if(!cuadros.length)for(let i=0;i<26;i++){const im=new Image();im.onload=()=>{if(i===(cuadros.n|0))remero(cuadros.k||0)};im.src='s/r'+String(i).padStart(2,'0')+'.webp';cuadros.push(im)}
+  cuadros.n=n;cuadros.k=k;if(c&&cuadros[n].complete&&cuadros[n].naturalWidth)c.getContext('2d').drawImage(cuadros[n],0,0,540,960)}
+/* ---- voz ---- */
+const bytes=async u=>{const r=await fetch(u);if(!r.ok)throw Error('red');return r.arrayBuffer()};
+const abre=async(u,k)=>{const b=new Uint8Array(await bytes(u));return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))};
+const pistas={};
+async function pista(n){if(pistas[n])return pistas[n];if(n in LIBRE)return pistas[n]='a/'+n+'.mp3';return pistas[n]=URL.createObjectURL(new Blob([await abre('a/'+n+'.bin',llave)],{type:'audio/mpeg'}))}
+function agua(si){if(si){if(!rio.src)rio.src='a/rio.mp3';rio.volume=.8;rio.play().catch(()=>{})}else rio.pause()}
+/* toca una pista; frase(texto) en cada marca; se cumple al terminar. Cambiar de pantalla la corta. */
+function habla(n,{frase,desde=0,al}={}){const yo=turno;return new Promise(async ok=>{
+  let u;try{u=await pista(n)}catch{if(yo===turno)falla();return}
+  if(yo!==turno)return;let i=-1;const T=G[n].marcas;voz.src=u;
+  const avanza=()=>{if(yo!==turno)return;let j=-1;while(j+1<T.length&&T[j+1][1]<=voz.currentTime+.05)j++;if(j!==i){i=j;if(j>=0){frase&&frase(T[j][2],T[j][0]);al&&al(T[j][0])}}const b=$('avance');if(b)b.style.width=100*voz.currentTime/G[n].dura+'%'};
+  voz.ontimeupdate=avanza;voz.onended=()=>{if(yo===turno)ok()};voz.onerror=()=>{if(yo===turno)falla()};
+  if(desde)voz.onloadedmetadata=()=>{voz.currentTime=desde};
+  voz.play().catch(()=>{const p=$('pausa');if(p)p.dispatchEvent(new Event('cambio'));else{const b=document.createElement('button');b.className='si';b.textContent='Escuchar';b.onclick=()=>{b.remove();voz.play()};m.append(b)}})})}
+function falla(){ver(`<h1 tabindex="-1">Se cortó la conexión</h1><p>La voz no terminó de bajar. Revisa tu internet y vuelve a intentar.</p><div class="ab"><button class="si" id="x">Volver al inicio</button></div>`);$('x').onclick=inicio}
+/* ---- pantalla ---- */
+function ver(h,foco=true){turno++;voz.pause();voz.ontimeupdate=voz.onended=voz.onerror=voz.onloadedmetadata=null;libera.forEach(f=>f());libera=[];$('dedo')?.remove();m.innerHTML=h;m.scrollTop=0;const t=m.querySelector('h1');foco&&t&&t.focus({preventScroll:true})}
+const salir='<button class="no" id="sal">Salir</button>',conSalir=()=>{const s=$('sal');if(s)s.onclick=inicio};
+const elige=(t,L,fn,extra='')=>{ver(`<h1 tabindex="-1">${t}</h1><div class="lista">${L.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div>${extra}<div class="ab">${salir}</div>`);conSalir();m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fn(+b.dataset.i))};
+const escribe=(t,ay,ej,fn,bt='Seguir')=>{ver(`<label for="tx"><h1 tabindex="-1">${t}</h1><span class="t">${ay}</span></label><textarea id="tx" maxlength="600" placeholder="${ej}"></textarea><div class="ab"><button class="si" id="ok" disabled>${bt}</button>${salir}</div>`);conSalir();const x=$('tx'),b=$('ok');x.oninput=()=>{b.disabled=x.value.trim().length<2};b.onclick=()=>fn(x.value.trim())};
+const ICO={p:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',s:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+/* reproductor: frase grande, pausa, volver 15 s; se oscurece solo si es para dormir */
+function reproduce(n,o={}){ver(`<p class="di" id="di" aria-live="polite"></p><div class="ab">${o.pie||''}<div class="barra"><i id="avance"></i></div><div class="co"><button id="atras" aria-label="Volver 15 segundos">−15 s</button><button class="pl" id="pausa" aria-label="Pausar">${ICO.s}</button><button id="sal">Salir</button></div></div>`,false);conSalir();
+  const p=$('pausa'),pinta=()=>{p.innerHTML=voz.paused?ICO.p:ICO.s;p.setAttribute('aria-label',voz.paused?'Seguir':'Pausar')};p.onclick=()=>{voz.paused?voz.play():voz.pause()};p.addEventListener('cambio',pinta);
+  voz.addEventListener('play',pinta);voz.addEventListener('pause',pinta);libera.push(()=>{voz.removeEventListener('play',pinta);voz.removeEventListener('pause',pinta)});
+  $('atras').onclick=()=>{voz.currentTime=Math.max(0,voz.currentTime-15)};
+  if(o.duerme){let r;const base=o.sombra||'limpia',luz=()=>{sombra(base);m.style.opacity=1;clearTimeout(r);r=setTimeout(()=>{sombra('negra');m.style.opacity=.28},22000)};luz();m.style.transition='opacity 4s';addEventListener('pointerdown',luz);libera.push(()=>{clearTimeout(r);removeEventListener('pointerdown',luz);m.style.opacity=1;m.style.transition=''})}
+  if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:o.titulo||'Apaga la cabeza',artist:'Mente Oculta',artwork:[{src:'s/casa.jpg',type:'image/jpeg'}]})}
+  return habla(n,{...o,frase:t=>{const d=$('di');if(d&&!o.calla)d.innerHTML=esc(t).replace(/([^.?…]*[.?…])\s*$/,'<span class="am">$1</span>')}})}
+/* ---- cuaderno: lo que dejaste para mañana, sólo en este teléfono ---- */
+const hoy=()=>{const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);return d.toDateString()};
+const deja=(L)=>{const c=mem.get('cuaderno')||[];L.forEach(t=>c.unshift({t,d:hoy(),n:0}));mem.set('cuaderno',c.slice(0,60))};
+const paraHoy=()=>(mem.get('cuaderno')||[]).some(x=>!x.n&&x.d!==hoy())||(new Date().getHours()>=5&&new Date().getHours()<18&&(mem.get('cuaderno')||[]).some(x=>!x.n));
+function cuaderno(){escena('casa',{sombra:'densa'});const c=mem.get('cuaderno')||[];ver(`<h1 tabindex="-1">Lo que dejaste para hoy</h1>${c.length?`<ul class="cosas">${c.map((x,i)=>`<li><button class="chk ${x.n?'hecho':''}" data-i="${i}" aria-pressed="${!!x.n}"><i></i><span>${esc(x.t)}</span></button></li>`).join('')}</ul>`:'<p class="t">Todavía no hay nada. Lo que decidas de noche te espera aquí.</p>'}<p class="ch">Se guarda sólo en este teléfono.</p><div class="ab"><button class="si" id="v">Volver</button>${c.length?'<button class="no" id="b">Borrar todo</button>':''}</div>`);
+  $('v').onclick=inicio;m.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const q=mem.get('cuaderno');q[b.dataset.i].n^=1;mem.set('cuaderno',q);b.classList.toggle('hecho');b.setAttribute('aria-pressed',!!q[b.dataset.i].n)});
+  if($('b')){let s=0;$('b').onclick=()=>{if(!s++){$('b').textContent='¿Seguro? Toca otra vez y se borra';return}mem.set('cuaderno',[]);cuaderno()}}}
+/* ---- las siete noches ---- */
+const N=[
+ {id:'barca',q:'Lo que alguien me hizo',t:'La barca vacía',min:4,o:'La contaba Zhuangzi en China hace más de dos mil años.',d:'Vas a separar lo que pasó de lo que le agregaste.',f:barca},
+ {id:'revision',q:'Algo que dije o que hice',t:'La revisión',min:5,o:'La enseñaba Neville Goddard en 1954: al final del día repasaba cada escena y volvía a escribir la que no le había gustado.',d:'No borra lo que pasó. Te deja ensayada a la persona que quieres ser mañana.',f:revision},
+ {id:'farol',q:'Alguien a quien extraño',t:'El farol',min:6,o:'Escribir lo que callaste, sin mandarlo. La psicología lo estudia desde 1986.',d:'Lo escribes, lo doblas y lo dejas ir por el río.',f:farol},
+ {id:'lista',q:'Todo lo que tengo que hacer',t:'Los cinco minutos',min:6,o:'En un laboratorio de sueño de la Universidad Baylor, 57 personas escribieron antes de dormir. Las que anotaron sus pendientes se durmieron unos nueve minutos antes que las que anotaron lo ya hecho.',d:'Sale de tu cabeza y te espera aquí mañana.',f:lista},
+ {id:'orillas',q:'El miedo de que algo salga mal',t:'Las dos orillas',min:6,o:'De Epicteto, que nació esclavo y terminó enseñando filosofía.',d:'Lo que no depende de ti se va con la corriente. Con lo tuyo, un paso.',f:orillas},
+ {id:'mira',q:'Algo que no sé explicar',t:'El que mira',min:7,o:'Así enseñaba a meditar Jacobo Grinberg, el científico mexicano que desapareció en 1994.',d:'Aire, cuerpo, sonidos, pensamientos. Y quien se da cuenta de todo eso.',f:mira},
+ {id:'baraja',q:'Mi cabeza, que no para',t:'La baraja',min:19,o:'La ideó Luc Beaudoin, que investiga el sueño en Canadá.',d:'Palabras sueltas, una cada ocho segundos. Tu cabeza no puede armar una historia con ellas.',f:baraja}];
+function inicio(){cuenta('entra');escena('casa',{sombra:'densa'});agua(false);
+  ver(`<h1 tabindex="-1">¿Qué no te deja dormir hoy?</h1>${paraHoy()?'<button class="no am" id="cu">Anoche dejaste algo para hoy</button>':''}<div class="lista">${N.map((n,i)=>`<button data-i="${i}"><span>${n.q}</span><small class="${!i&&!llave?'g':''}">${!i&&!llave?'gratis':n.min+' min'}</small></button>`).join('')}</div>
+  <p class="ch">${llave?'Ponte audífonos si tienes. Puedes bloquear la pantalla: la voz sigue.':'Siete noches guiadas con voz. Prueba la primera sin pagar ni registrarte. Las siete cuestan $99 pesos, una sola vez.'}</p><div class="ab">${mem.get('cuaderno')?.length?'<button class="no" id="cu2">Mi cuaderno</button>':''}${llave?'':'<button class="no" id="cl">Ya las compré</button>'}<p class="ch">No es terapia ni tratamiento médico. Si llevas semanas sin dormir o la estás pasando muy mal, habla con alguien de confianza o con un profesional. En México, la Línea de la Vida atiende a toda hora: <a href="tel:8009112000" style="color:inherit">800 911 2000</a>.</p></div>`);
+  m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>presenta(+b.dataset.i));for(const k of['cu','cu2'])if($(k))$(k).onclick=cuaderno;if($('cl'))$('cl').onclick=()=>clave()}
+function presenta(i){const n=N[i],abierta=llave||!i;escena(i===1?'reflejo':i===2?'farol':i>4?'gota':'casa');
+  ver(`<h1 tabindex="-1">${n.t}</h1><p>${n.o}</p><p class="am">${n.d}</p><div class="ab"><p class="ch">${n.min} minutos. Mejor en la cama y con la luz apagada.</p><button class="si" id="e">${abierta?'Empezar':'Abrir las siete noches'}</button><button class="no" id="v">Elegir otra</button></div>`);
+  $('v').onclick=inicio;$('e').onclick=()=>{if(!abierta)return oferta();cuenta('empieza');if(i<5)agua(true);voz.src='a/rio.mp3';voz.muted=true;voz.play().then(()=>{voz.pause();voz.muted=false}).catch(()=>{voz.muted=false});n.f()}}
+function fin(t,s){agua(true);escena('casa',{sombra:''});const veces=(mem.get('veces')||0)+1;mem.set('veces',veces);cuenta('termina');
+  ver(`<h1 tabindex="-1">${t}</h1><p>${s}</p><div class="ab"><button class="si" id="d">Apagar y dormir</button><button class="no" id="o">${llave?'Hacer otra':'Ver las otras seis noches'}</button></div>`);
+  $('d').onclick=()=>{ver('<p class="di">Buenas noches.</p>',false);sombra('negra');const y=turno;let v=.8;const r=setInterval(()=>{v-=.02;if(y!==turno||v<=0){clearInterval(r);if(y===turno)agua(false);return}rio.volume=v},4000);setTimeout(()=>{if(y===turno)addEventListener('pointerdown',()=>{if(y===turno)llave?inicio():oferta()},{once:true})},1200)};
+  $('o').onclick=()=>llave?inicio():oferta()}
+
+function barca(){elige('¿Quién fue?',['Un amigo o una amiga','Mi pareja o mi ex','Alguien de mi familia','Alguien del trabajo','Alguien que casi no conozco'],q=>{
+  escribe('¿Qué pasó?','Escríbelo como lo vería una cámara. Sólo lo que se ve.','Leyó mi mensaje y no contestó.',()=>{
+  const R=['Quiso lastimarme','Se burló de mí','No le importo','Se aprovechó de mí'];elige('¿Y qué pensaste que quería?',R,async r=>{
+    escena('remero',{sombra:'limpia'});remero(0);agua(true);
+    let suelta,puede=false;const espera=new Promise(ok=>suelta=ok);
+    reproduce('a',{titulo:'La barca vacía',pie:`<p class="ch">Tu remero: <b class="am">«${R[r]}»</b></p>`,al:id=>{if(id==='a5')abreDedo()}}).then(()=>abreDedo());
+    const yo=turno;
+    function abreDedo(){if(puede||yo!==turno)return;puede=true;const d=document.createElement('button');d.id='dedo';d.innerHTML='<b>Mantén el dedo aquí</b>';document.body.append(d);const ab=m.querySelector('.ab');if(ab)ab.style.visibility='hidden';let k=0,ap=0,t=0;
+      const paso=n=>{if(!d.isConnected)return;const dt=Math.min(.05,(n-t)/1000||0);t=n;k=Math.max(0,Math.min(1,k+(ap?dt/5:-dt/9)));remero(k);if(k>=1){d.remove();navigator.vibrate?.(40);suelta();return}requestAnimationFrame(paso)};requestAnimationFrame(paso);
+      const pon=e=>{e.preventDefault();ap=1;d.firstChild.textContent='No lo quites…'},quita=()=>{ap=0;d.firstChild.textContent='Mantén el dedo aquí'};
+      d.onpointerdown=pon;d.onpointerup=d.onpointercancel=d.onpointerleave=quita;d.onkeydown=e=>{if(e.key===' '||e.key==='Enter')pon(e)};d.onkeyup=quita;d.oncontextmenu=e=>e.preventDefault()}
+    await espera;if(yo!==turno)return;await reproduce('a2',{titulo:'La barca vacía'});
+    elige('¿Te choca seguido?',['No, fue esta vez','Sí, siempre es igual'],s=>{
+      if(!s)return fin('Entonces la barca venía vacía.','Por esta noche alcanza con eso. El golpe ya pasó.');
+      const L=[['Cuando me dejas así, me voy. Hablamos cuando quieras hablar bien.','Te lo digo una vez: eso no me hizo gracia. No lo repitas.','No voy a estar disponible cada vez que me necesites y tú no estés.'],['Así no sigo la conversación. Cuando bajes la voz, volvemos.','Esto me lastima y no lo voy a dejar pasar otra vez.','Hoy no te voy a contestar. Mañana, con calma.'],['De ese tema no voy a hablar en la mesa.','Los quiero, y esto no lo voy a permitir.','Si vuelve a pasar, me voy temprano.'],['Prefiero que me lo digas en privado.','Eso no me toca a mí. ¿A quién se lo paso?','Puedo con una de las dos cosas. ¿Cuál va primero?'],['No, gracias. Hasta aquí.','No me hables así.','Eso no lo voy a responder.']][q];
+      sombra('densa');elige('Entonces alguien rema. ¿Qué le vas a decir mañana?',L.map(x=>'«'+x+'»'),i=>{deja(['Decirle: «'+L[i]+'»']);fin('Mañana lo dices. Hoy ya no.','La frase te espera en tu cuaderno. No la ensayes más esta noche.')})})})})})}
+
+function revision(){escribe('¿Qué escena se te repite?','Una sola. Dónde estabas y qué dijiste o hiciste.','En la cocina, le grité a mi mamá.',a=>escribe('¿Cómo te hubiera gustado que fuera?','Escribe qué dirías ahora y qué te contestarían.','Le digo que estoy cansado y me siento con ella.',async b=>{escena('reflejo',{sombra:'limpia'});agua(false);await reproduce('b',{duerme:1,titulo:'La revisión'});
+  elige('¿Le debes una disculpa a alguien?',['No, era conmigo','Sí'],s=>{if(!s)return fin('Eso ya está ensayado.','Mañana, si aparece una escena parecida, tu cabeza ya conoce la otra versión.');
+    ver(`<label for="tx"><h1 tabindex="-1">Corta y sin explicaciones</h1><span class="t">Cámbiala si quieres. Te espera mañana en el cuaderno.</span></label><textarea id="tx" maxlength="300">Ayer te hablé mal. No te lo merecías. Perdón.</textarea><div class="ab"><button class="si" id="ok">Dejarla para mañana</button></div>`);$('ok').onclick=()=>{const t=$('tx').value.trim();if(t)deja(['Decirle: «'+t+'»']);fin('Mañana la dices.','Hoy ya hiciste tu parte.')}})}))}
+
+function farol(){escena('farol');escribe('Lo que no le dijiste','Nadie lo va a leer. No se guarda y no se manda.','Escríbele aquí…',async t=>{
+  ver(`<div class="papel" id="pa">${esc(t)}</div><div class="ab"><button class="si" id="ok">Doblarlo y ponerlo en el farol</button>${salir}</div>`,false);conSalir();habla('c2');t='';
+  $('ok').onclick=()=>{const p=$('pa');$('ok').disabled=true;p.classList.add('dobla');sombra('limpia');setTimeout(()=>{ver(`<p class="di" id="di"></p><div class="ab"><button class="si" id="ok">Empujarlo al agua</button></div>`,false);sombra('limpia');habla('c3',{frase:x=>{$('di').textContent=x}});
+    $('ok').onclick=async()=>{escena('farol',{va:1,sombra:'limpia'});ver('<p class="di" id="di"></p>',false);await habla('c4',{frase:x=>{$('di').textContent=x}});fin('Ya va lejos.','Lo que escribiste no quedó en ningún lado. Si mañana quieres hablarle de verdad, lo decides con sol.')}},1900)}});habla('c1')}
+
+function lista(){const L=[];ver(`<label for="tx"><h1 tabindex="-1">Todo lo que te falta</h1><span class="t">Una cosa por vez. <b class="am" id="re">5:00</b></span></label><div class="fila"><input id="tx" maxlength="140" autocomplete="off" enterkeyhint="done" placeholder="Escribirle a Marta por el pago"><button class="m" id="mas" aria-label="Agregar">+</button></div><ul class="cosas" id="ul"></ul><div class="ab"><button class="si" id="ok" disabled>Ya no hay más</button>${salir}</div>`);conSalir();
+  const y=turno,t0=Date.now(),r=setInterval(()=>{const q=Math.max(0,300-Math.floor((Date.now()-t0)/1000));if(y!==turno)return clearInterval(r);$('re').textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');if(!q){clearInterval(r);if(L.length)sigue()}},500);
+  const mas=()=>{const v=$('tx').value.trim();if(!v)return;L.push(v);$('tx').value='';$('tx').focus();$('ul').insertAdjacentHTML('afterbegin','<li>'+esc(v)+'</li>');$('ok').disabled=false};
+  $('mas').onclick=mas;$('tx').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();mas()}};$('ok').onclick=()=>{mas();sigue()};habla('d1');
+  function sigue(){elige('¿Cuál va primero?',L.map(esc),i=>{const H=['Al levantarme','A las 9','A las 11','Después de comer','A la tarde'];elige('¿A qué hora?',H,async h=>{const p=L.splice(i,1)[0];deja([...L].reverse());deja([H[h]+': '+p]);escena('casa',{sombra:'limpia'});await reproduce('d3',{titulo:'Los cinco minutos'});fin('Por hoy terminaste.','Todo quedó en tu cuaderno, y lo primero ya tiene hora.')})});habla('d2')}}
+
+function orillas(){const L=[];ver(`<label for="tx"><h1 tabindex="-1">¿Qué puede salir mal?</h1><span class="t">Una cosa por renglón, hasta seis.</span></label><div class="fila"><input id="tx" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="Que no me den el trabajo"><button class="m" id="mas" aria-label="Agregar">+</button></div><ul class="cosas" id="ul"></ul><div class="ab"><button class="si" id="ok" disabled>Eso es todo</button>${salir}</div>`);conSalir();
+  const mas=()=>{const v=$('tx').value.trim();if(!v||L.length>5)return;L.push(v);$('tx').value='';$('ul').insertAdjacentHTML('beforeend','<li>'+esc(v)+'</li>');$('ok').disabled=false;if(L.length>5)$('tx').disabled=$('mas').disabled=true;else $('tx').focus()};
+  $('mas').onclick=mas;$('tx').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();mas()}};$('ok').onclick=()=>{mas();separa()};habla('e1');
+  const mias=[];function separa(){let i=0;escena('casa');ver(`<p class="t" id="cu"></p><p class="miedo" id="mi" aria-live="polite"></p><div class="dos"><button id="n">No depende de mí</button><button id="s">Depende de mí</button></div><div class="ab">${salir}</div>`,false);conSalir();habla('e2');
+      const pon=()=>{$('cu').textContent=(i+1)+' de '+L.length;const q=$('mi');q.className='miedo';q.textContent=L[i]},sig=()=>{if(++i<L.length)pon();else pasos()},y=turno;pon();
+      $('s').onclick=()=>{mias.push(L[i]);sig()};$('n').onclick=()=>{const q=$('mi');if(q.classList.contains('va'))return;q.classList.add('va');setTimeout(()=>{if(y===turno)sig()},2500)}}
+  function pasos(){if(!mias.length)return ultimo();const p=mias.shift();escribe('Un paso, en diez minutos',`Para: «${esc(p)}»`,'Mandar el correo antes de las 10',t=>{deja([t]);pasos()},'Dejarlo para mañana');habla('e3')}
+  async function ultimo(){escena('casa',{sombra:'limpia'});await reproduce('e4',{titulo:'Las dos orillas'});fin('Lo demás ya se lo llevó el río.','Tus pasos te esperan mañana en el cuaderno.')}}
+
+async function mira(){escena('gota',{sombra:'limpia'});await reproduce('f',{duerme:1,titulo:'El que mira'});fin('Quédate así.','No hay nada más que hacer.')}
+async function baraja(){escena('gota',{sombra:'limpia'});const ya=mem.get('baraja'),M=G.g.marcas;mem.set('baraja',1);await reproduce('g',{duerme:1,calla:0,titulo:'La baraja',desde:ya?M[2+Math.floor(Math.random()*40)][1]:0});ver('<p class="di">Buenas noches.</p>',false);sombra('negra');const y=turno;addEventListener('pointerdown',()=>{if(y===turno)inicio()},{once:true})}
+
+/* ---- compra y clave ---- */
+function oferta(){cuenta('oferta');escena('casa',{sombra:'densa'});agua(false);ver(`<h1 tabindex="-1">Mañana puede ser otra cosa la que no te suelte</h1><ul class="cosas">${N.slice(1).map(n=>`<li><b>${n.q}</b><br><span class="t">${n.t}, ${n.min} minutos</span></li>`).join('')}</ul><p>Voz, dibujos y sonido de río hechos para esto. Funciona en tu teléfono, sin instalar nada, y puedes repetir la que quieras cualquier noche.</p><div><p class="precio">$99 pesos</p><p class="t">Un solo pago, sin suscripción. Siete días para pedir el reembolso.</p></div><button class="si" id="c">Quiero las siete noches</button><p class="ch">No prometemos que te duermas. Lo que sí tienes es algo que hacer cuando la cabeza no para.</p><button class="no" id="v">Ahora no</button>`);
+  $('v').onclick=inicio;$('c').onclick=()=>{cuenta('quiere');if(PAGO)return location.assign(PAGO);ver('<h1 tabindex="-1">Todavía no está a la venta</h1><p>Abre en estos días. No te pedimos ningún dato ni te cobramos nada. La primera noche sigue siendo gratis.</p><div class="ab"><button class="si" id="v">Volver</button></div>');$('v').onclick=inicio}}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function abrirCon(c){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(c.trim().toUpperCase()),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64("vLDTUR3hcgJ5JxVGHTWuSw=="),iterations:210000},base,{name:'AES-GCM',length:256},false,['decrypt']);const g=JSON.parse(new TextDecoder().decode(await abre('a/guia.bin',k)));G={...LIBRE,...g};llave=k;mem.set('clave',c.trim().toUpperCase())}
+function clave(av=''){escena('casa');ver(`<label for="tx"><h1 tabindex="-1">Abre tus siete noches</h1><span class="t">Toca el enlace que recibiste con la compra, o escribe la clave aquí.</span></label><input id="tx" autocomplete="off" autocapitalize="characters" spellcheck="false"><p role="status" class="am" id="av">${av}</p><div class="ab"><button class="si" id="ok">Abrir</button><button class="no" id="v">Volver</button></div>`);$('v').onclick=inicio;$('ok').onclick=async()=>{$('av').textContent='Abriendo…';try{await abrirCon($('tx').value);inicio()}catch{$('av').textContent='Esa clave no abre. Revisa que esté completa, con los guiones.'}}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const e=esce[actual];if(e&&e.play&&(actual!=='farol'||e.currentTime>0&&!e.ended))e.play().catch(()=>{})}});
+addEventListener('hashchange',()=>location.reload());
+(async()=>{const h=location.hash.match(/^#c=([\w-]+)/),c=h?h[1]:mem.get('clave');if(h)history.replaceState(null,'',location.pathname+location.search);if(c){try{await abrirCon(c)}catch{if(h)return clave('Ese enlace no abrió. Escribe la clave que recibiste.')}}inicio()})();
+window.__n={N,get G(){return G},fin,oferta};
+}
+</script></body></html>

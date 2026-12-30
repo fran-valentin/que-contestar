@@ -1,0 +1,1 @@
+{"name": "Apaga la cabeza", "short_name": "Apaga la cabeza", "start_url": "./", "display": "standalone", "background_color": "#060c20", "theme_color": "#060c20", "lang": "es", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}
